@@ -1,0 +1,7 @@
+- **What broke:** `normalize_city` looked up `CITY_ALIASES` before lowercasing, `min_years` took `nums[-1]` instead of the minimum number, and `dedupe` compared raw case-sensitive `(company, title, city)` strings.
+- **What I changed:**
+  - `jobfeed/feed.py`: Lowercased city lookup in `normalize_city`, used `min(int(n) for n in nums)` in `min_years`, normalized `(company, title, normalize_city(city))` case-insensitively in `dedupe`, and added `search(jobs, city=None, role_contains=None, fresher_only=True)` sorted newest first.
+  - `app.py` & `requirements.txt`: Added FastAPI endpoints (`GET /` for UI, `GET /jobs` for filtered JSON, `GET /health`).
+  - `index.html`: Built a mobile-first glassmorphism UI (60% Desert Sand `#D8C3A0`, 30% Olive Drab `#5B5E3C`, 10% Signal Yellow `#FFD21F`) with city filter, search, and static `data/jobs.json` fallback.
+  - `pyproject.toml`: Added `pythonpath = ["."]` so `pytest -q` discovers `jobfeed`.
+- **What I threw away / limits:** Not yet pushed to GitHub or deployed to a public host.
